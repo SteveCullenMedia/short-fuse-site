@@ -1,0 +1,205 @@
+{
+ "voice": "ElevenLabs 'David Edward - Conversational' (voice_id a96jfvzb8KML3FdMDR7c), model eleven_v3, prompt prefix [deadpan], one take each, recorded Dec 7 2026. Clips: mono 32 kHz 48 kbps mp3, no PA filter baked in (the game adds the tannoy effect).",
+ "credits": {
+  "pa": 1515,
+  "death": 890,
+  "total": 2807,
+  "retake_death14": 85,
+  "v26_death_17_19": 218,
+  "v26_won": 99
+ },
+ "pa": [
+  {
+   "id": "pa01",
+   "file": "pa/pa01.mp3",
+   "text": "Would the owner of a lit fuse please collect it from aisle four."
+  },
+  {
+   "id": "pa02",
+   "file": "pa/pa02.mp3",
+   "text": "Staff are reminded that the fuse is not a decoration. Please stop admiring it."
+  },
+  {
+   "id": "pa03",
+   "file": "pa/pa03.mp3",
+   "text": "Fizz is reminded that a bomb marked FRAGILE is also marked LIT. Both labels are correct."
+  },
+  {
+   "id": "pa04",
+   "file": "pa/pa04.mp3",
+   "text": "Forklifts have right of way over all staff, customers and heroes."
+  },
+  {
+   "id": "pa05",
+   "file": "pa/pa05.mp3",
+   "text": "Management would like to remind everyone that smoke is not a fire exit."
+  },
+  {
+   "id": "pa06",
+   "file": "pa/pa06.mp3",
+   "text": "The safety inspector's clipboard is a hazard. So is the inspector."
+  },
+  {
+   "id": "pa07",
+   "file": "pa/pa07.mp3",
+   "text": "Lost property: one hard hat, slightly singed. Please see Fizz."
+  },
+  {
+   "id": "pa08",
+   "file": "pa/pa08.mp3",
+   "text": "Powder sacks are to be carried, not dropped. This announcement is for the sacks."
+  },
+  {
+   "id": "pa09",
+   "file": "pa/pa09.mp3",
+   "text": "The staff cafeteria is closed due to a small fire. The fire is also closed."
+  },
+  {
+   "id": "pa10",
+   "file": "pa/pa10.mp3",
+   "text": "All dynamite is discounted today. The discount does not cover the explosion."
+  },
+  {
+   "id": "pa11",
+   "file": "pa/pa11.mp3",
+   "text": "Fizz has been seen defusing on the premises. Applause is permitted. Panicking is optional."
+  },
+  {
+   "id": "pa12",
+   "file": "pa/pa12.mp3",
+   "text": "Crane operators: please keep your hooks to your own aisles. The hooks have been asked politely."
+  },
+  {
+   "id": "pa13",
+   "file": "pa/pa13.mp3",
+   "text": "The vents will be venting shortly. They always say that."
+  },
+  {
+   "id": "pa14",
+   "file": "pa/pa14.mp3",
+   "text": "Would whoever is humming near the fuses please stop. They are responding."
+  },
+  {
+   "id": "pa15",
+   "file": "pa/pa15.mp3",
+   "text": "Reminder: the emergency exit is where it was yesterday, and is currently on fire."
+  },
+  {
+   "id": "pa16",
+   "file": "pa/pa16.mp3",
+   "text": "A bomb in aisle seven has been waiting for Fizz for some time. It is not patient."
+  },
+  {
+   "id": "pa17",
+   "file": "pa/pa17.mp3",
+   "text": "The Depot Safety Notice has been updated. It now reads: Run."
+  },
+  {
+   "id": "pa18",
+   "file": "pa/pa18.mp3",
+   "text": "A forklift is reversing. Please do not be behind it. Fizz, this means you."
+  },
+  {
+   "id": "won",
+   "file": "pa/won.mp3",
+   "text": "Attention, all staff. The depot is defused. Management thanks Fizz, and would like the helmet back."
+  }
+ ],
+ "death": [
+  {
+   "n": 1,
+   "file": "death/01.mp3",
+   "text": "Building inspection complete. There is no building."
+  },
+  {
+   "n": 2,
+   "file": "death/02.mp3",
+   "text": "The depot is now an open-plan office."
+  },
+  {
+   "n": 3,
+   "file": "death/03.mp3",
+   "text": "Dynamo Dan is calling it a controlled demolition."
+  },
+  {
+   "n": 4,
+   "file": "death/04.mp3",
+   "text": "The exits have been relocated. To everywhere."
+  },
+  {
+   "n": 5,
+   "file": "death/05.mp3",
+   "text": "On the bright side, it was very bright."
+  },
+  {
+   "n": 6,
+   "file": "death/06.mp3",
+   "text": "This incident will be discussed at Monday's safety meeting."
+  },
+  {
+   "n": 7,
+   "file": "death/07.mp3",
+   "text": "Fizz has requested a transfer to the gift shop."
+  },
+  {
+   "n": 8,
+   "file": "death/08.mp3",
+   "text": "Fizz cut the right wire. On the wrong bomb."
+  },
+  {
+   "n": 9,
+   "file": "death/09.mp3",
+   "text": "Red wire or blue wire? Fizz picked \"lunch break\"."
+  },
+  {
+   "n": 10,
+   "file": "death/10.mp3",
+   "text": "Fizz asked the bomb for an extension. Request denied."
+  },
+  {
+   "n": 11,
+   "file": "death/11.mp3",
+   "text": "Fizz skipped a rung. And the next forty."
+  },
+  {
+   "n": 12,
+   "file": "death/12.mp3",
+   "text": "Gravity reviewed the plan and rejected it."
+  },
+  {
+   "n": 13,
+   "file": "death/13.mp3",
+   "text": "Fizz did not have right of way."
+  },
+  {
+   "n": 14,
+   "file": "death/14.mp3",
+   "text": "Fizz tried to stamp out a fuse. It was not that kind of fuse."
+  },
+  {
+   "n": 15,
+   "file": "death/15.mp3",
+   "text": "Fizz has been written up. Posthumously."
+  },
+  {
+   "n": 16,
+   "file": "death/16.mp3",
+   "text": "Fizz has requested hazard pay. Retroactively."
+  },
+  {
+   "n": 17,
+   "file": "death/17.mp3",
+   "text": "Fizz was beneath the powder sack. The sack had the high ground."
+  },
+  {
+   "n": 18,
+   "file": "death/18.mp3",
+   "text": "Crane hooks are rated for cargo. Fizz was not cargo, but the hook did not check."
+  },
+  {
+   "n": 19,
+   "file": "death/19.mp3",
+   "text": "Fizz was told the vents would vent shortly. Fizz took that as a suggestion."
+  }
+ ]
+}

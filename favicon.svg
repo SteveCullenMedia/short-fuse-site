@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#16130F"/><rect x="4" y="4" width="56" height="56" rx="9" fill="#FFC21A"/><circle cx="31" cy="35" r="15" fill="#E2412E" transform="translate(1,1)"/><circle cx="31" cy="35" r="15" fill="#16130F"/><circle cx="24" cy="28" r="4.5" fill="#5B6B7A"/><path d="M40 22l6-6 5-1" stroke="#16130F" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="52" cy="15" r="3.4" fill="#F4EBD8"/><path d="M52 8v4M58 15h-4M47 10l3 3M57 10l-3 3" stroke="#E2412E" stroke-width="2" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs><pattern id="h" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    <rect width="60" height="120" fill="#16130F"/><rect x="60" width="60" height="120" fill="#FFC21A"/></pattern>
+    <radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FFC21A"/></radialGradient></defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <rect y="860" width="1024" height="164" fill="url(#h)"/><rect y="850" width="1024" height="14" fill="#16130F"/>
+  <!-- hard red shadow then the lit bomb, the O of SHORT -->
+  <circle cx="486" cy="560" r="300" fill="#E2412E"/>
+  <circle cx="460" cy="534" r="300" fill="#16130F"/>
+  <ellipse cx="350" cy="420" rx="70" ry="48" transform="rotate(-35 350 420)" fill="#5B6B7A"/>
+  <rect x="520" y="190" width="150" height="110" rx="14" transform="rotate(32 595 245)" fill="#16130F"/>
+  <path d="M640 210 Q720 80 830 140" stroke="#16130F" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <g transform="translate(850 130)"><circle r="68" fill="#E2412E"/><circle r="40" fill="#FFC21A"/><circle r="18" fill="#F4EBD8"/>
+    <path d="M0-100V-70M0 70V100M-100 0H-70M70 0H100M-70-70L-50-50M70-70L50-50M-70 70L-50 50M70 70L50 50" stroke="#16130F" stroke-width="14" stroke-linecap="round"/></g>
+</svg>

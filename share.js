@@ -1,4 +1,4 @@
-/* Short Fuse: the Share button (web/share.js; the same file serves the demo and the site pages). Steve, Dec 7: a Share button in every web demo and site.
+/* Dan's Depot: the Share button (web/share.js; the same file serves the demo and the site pages). Steve, Dec 7: a Share button in every web demo and site.
    One tap opens the phone's own share sheet (navigator.share). Where there is none (most desktops) the same button copies the link and shows a small
    branded "Link copied" note; if copying fails too, the link is shown in a branded box to copy by hand. Never a browser alert; a cancelled share is not an error.
    It shares the site's root address with ?utm_source=share_<where>&utm_medium=share, so the landing page's preview picture shows in Messages.
@@ -10,7 +10,7 @@
   var ICON = '<svg class="cs-shico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9v8h12V9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><path d="M10 2v10M6 6l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
   function cfg() { return w.SF_DEMO || w.SITE || {}; }
   function track(n, p) { try { if (w.DemoStack) w.DemoStack.track(n, p || {}); } catch (e) {} }
-  function link(from) { var c = cfg(); return 'https://' + (c.GAME_SLUG || 'game') + '.thecullenstudios.com/?utm_source=share_' + encodeURIComponent(from) + '&utm_medium=share'; }
+  function link(from) { var c = cfg(); return 'https://' + (c.SITE_HOST || ((c.GAME_SLUG || 'game') + '.thecullenstudios.com')) + '/?utm_source=share_' + encodeURIComponent(from) + '&utm_medium=share'; }
   function words() { var c = cfg(); return { title: c.GAME_NAME || 'Game', text: (c.APPSTORE_URL ? c.SHARE_TEXT_LIVE : c.SHARE_TEXT_PRE) || '' }; }
   function ensureStyle() {
     if (D.getElementById('cs-share-style')) return;

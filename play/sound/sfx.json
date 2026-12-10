@@ -1,0 +1,341 @@
+{
+ "note": "Recorded with ElevenLabs on Dec 7 2026 (sound effects + speech, voice Liam TX3LPaxmHKxFdv7VOQHJ, model eleven_v3). Tool: tools/sfx_generate.js. Plays in the game via SF.Audio.loadSfx().",
+ "sfx": [
+  {
+   "id": "amb_clank1",
+   "file": "sfx/amb_clank1.mp3",
+   "gain": 0.28,
+   "text": "A single distant metal clank echoing through a huge warehouse, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_clank2",
+   "file": "sfx/amb_clank2.mp3",
+   "gain": 0.22,
+   "text": "A hollow far-away clang of a dropped metal pipe, a little wobble in the echo, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_beeps1",
+   "file": "sfx/amb_beeps1.mp3",
+   "gain": 0.22,
+   "text": "Synthesized pure-tone reverse beeper, 1 kHz, 0.5 s on / 0.5 s off, softened and distant (no credits)"
+  },
+  {
+   "id": "amb_beeps2",
+   "file": "sfx/amb_beeps2.mp3",
+   "gain": 0.22,
+   "text": "Synthesized pure-tone reverse beeper, 900 Hz, 0.4 s on / 0.4 s off, softened and distant (no credits)"
+  },
+  {
+   "id": "amb_pipe",
+   "file": "sfx/amb_pipe.mp3",
+   "gain": 0.3,
+   "text": "A steam pipe letting off a long clear hiss and a short whistle, clearly audible, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_hammer1",
+   "file": "sfx/amb_hammer1.mp3",
+   "gain": 0.16,
+   "text": "Someone hammering on metal far away in a big warehouse, a few bouncy clanks with a funny wobble"
+  },
+  {
+   "id": "amb_hammer2",
+   "file": "sfx/amb_hammer2.mp3",
+   "gain": 0.26,
+   "text": "Distant tap-tap-clunk of a worker hammering a crate shut, a slightly off-beat rhythm, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_crate",
+   "file": "sfx/amb_crate.mp3",
+   "gain": 0.24,
+   "text": "A wooden crate set down on a concrete floor with a thud and a rattle, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_creak",
+   "file": "sfx/amb_creak.mp3",
+   "gain": 0.22,
+   "text": "A long groaning creak of an old steel girder, slightly comical, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_conveyor",
+   "file": "sfx/amb_conveyor.mp3",
+   "gain": 0.26,
+   "text": "A rattling conveyor belt with little clinks and ticks, far away in a warehouse, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "amb_muzak",
+   "file": "sfx/amb_muzak.mp3",
+   "gain": 0.22,
+   "text": "Tinny staff-room radio playing cheesy elevator music, heard faintly through a wall"
+  },
+  {
+   "id": "amb_vent",
+   "file": "sfx/amb_vent.mp3",
+   "gain": 0.22,
+   "text": "A distant air vent exhaling a long soft whoosh with a faint rattle, playful cartoon-like, a bit exaggerated and funny, not 100% realistic"
+  },
+  {
+   "id": "ching",
+   "file": "sfx/ching.mp3",
+   "gain": 0.7,
+   "text": "Cartoon cash register ka-ching, bright bell and drawer slide, cheerful"
+  },
+  {
+   "id": "fz_jump1",
+   "file": "sfx/fz_jump1.mp3",
+   "gain": 0.8,
+   "text": "[grunts] Hup!"
+  },
+  {
+   "id": "fz_jump2",
+   "file": "sfx/fz_jump2.mp3",
+   "gain": 1,
+   "text": "[exerts] Hyah!"
+  },
+  {
+   "id": "fz_jump3",
+   "file": "sfx/fz_jump3.mp3",
+   "gain": 0.8,
+   "text": "Hup-ah!"
+  },
+  {
+   "id": "fz_haul1",
+   "file": "sfx/fz_haul1.mp3",
+   "gain": 0.8,
+   "text": "[straining] Hrrgh!"
+  },
+  {
+   "id": "fz_haul2",
+   "file": "sfx/fz_haul2.mp3",
+   "gain": 0.8,
+   "text": "[grunts] Nnngh... hup!"
+  },
+  {
+   "id": "fz_haul3",
+   "file": "sfx/fz_haul3.mp3",
+   "gain": 0.8,
+   "text": "[exerts] Unh! Hff!"
+  },
+  {
+   "id": "fz_got1",
+   "file": "sfx/fz_got1.mp3",
+   "gain": 0.8,
+   "text": "[excited] Got it!"
+  },
+  {
+   "id": "fz_got2",
+   "file": "sfx/fz_got2.mp3",
+   "gain": 0.8,
+   "text": "Gotcha!"
+  },
+  {
+   "id": "fz_got3",
+   "file": "sfx/fz_got3.mp3",
+   "gain": 0.8,
+   "text": "Defused!"
+  },
+  {
+   "id": "fz_whew",
+   "file": "sfx/fz_whew.mp3",
+   "gain": 0.8,
+   "text": "[exhales] Whew!"
+  },
+  {
+   "id": "fz_winded",
+   "file": "sfx/fz_winded.mp3",
+   "gain": 0.8,
+   "text": "[panting] Huff... huff... phew."
+  },
+  {
+   "id": "fz_turbo",
+   "file": "sfx/fz_turbo.mp3",
+   "gain": 0.8,
+   "text": "[excited] Yeah! Turbo!"
+  },
+  {
+   "id": "fz_wee",
+   "file": "sfx/fz_wee.mp3",
+   "gain": 0.8,
+   "text": "[giggles] Wheee!"
+  },
+  {
+   "id": "fz_whoa",
+   "file": "sfx/fz_whoa.mp3",
+   "gain": 0.8,
+   "text": "[alarmed] Whoa! Whoa-whoa-whoa!"
+  },
+  {
+   "id": "fz_cheer1",
+   "file": "sfx/fz_cheer1.mp3",
+   "gain": 0.8,
+   "text": "[cheering] Woo-hoo! Yeah!"
+  },
+  {
+   "id": "fz_cheer2",
+   "file": "sfx/fz_cheer2.mp3",
+   "gain": 0.8,
+   "text": "[laughs] Yes! Nailed it!"
+  },
+  {
+   "id": "fz_cough1",
+   "file": "sfx/fz_cough1.mp3",
+   "gain": 0.8,
+   "text": "A small man coughing twice from breathing powder dust, short dry realistic coughs, no words"
+  },
+  {
+   "id": "fz_cheer3",
+   "file": "sfx/fz_cheer3.mp3",
+   "gain": 0.8,
+   "text": "[cheering] Wahoo! Bring on the next one!"
+  },
+  {
+   "id": "fz_cough2",
+   "file": "sfx/fz_cough2.mp3",
+   "gain": 0.8,
+   "text": "A man clearing his throat and giving one hacking cough, no words"
+  },
+  {
+   "id": "fz_die_fuse1",
+   "file": "sfx/fz_die_fuse1.mp3",
+   "gain": 0.85,
+   "text": "[yelps] Yow! Hot, hot, hot!"
+  },
+  {
+   "id": "fz_die_fuse2",
+   "file": "sfx/fz_die_fuse2.mp3",
+   "gain": 0.85,
+   "text": "[yelps] Ow! My eyebrows!"
+  },
+  {
+   "id": "fz_die_fuse3",
+   "file": "sfx/fz_die_fuse3.mp3",
+   "gain": 0.85,
+   "text": "[yelps] Not the fuse! Not the fuse!"
+  },
+  {
+   "id": "fz_die_forklift1",
+   "file": "sfx/fz_die_forklift1.mp3",
+   "gain": 0.85,
+   "text": "[grunts] Oof! Right of way, right of way!"
+  },
+  {
+   "id": "fz_die_forklift2",
+   "file": "sfx/fz_die_forklift2.mp3",
+   "gain": 0.85,
+   "text": "Hey! Watch the forks!"
+  },
+  {
+   "id": "fz_die_forklift3",
+   "file": "sfx/fz_die_forklift3.mp3",
+   "gain": 0.85,
+   "text": "[groans] I had the right of way. I did not."
+  },
+  {
+   "id": "fz_die_sack1",
+   "file": "sfx/fz_die_sack1.mp3",
+   "gain": 0.85,
+   "text": "[groans] Oof... [coughs]"
+  },
+  {
+   "id": "fz_die_sack2",
+   "file": "sfx/fz_die_sack2.mp3",
+   "gain": 0.85,
+   "text": "[groans] Ugh. Who stacked that?"
+  },
+  {
+   "id": "fz_die_sack3",
+   "file": "sfx/fz_die_sack3.mp3",
+   "gain": 1,
+   "text": "[coughs] Powder. Why is it always powder?"
+  },
+  {
+   "id": "fz_die_hook1",
+   "file": "sfx/fz_die_hook1.mp3",
+   "gain": 0.85,
+   "text": "[pained] Ow!"
+  },
+  {
+   "id": "fz_die_hook2",
+   "file": "sfx/fz_die_hook2.mp3",
+   "gain": 0.85,
+   "text": "[groans] A hook. Of course."
+  },
+  {
+   "id": "fz_die_hook3",
+   "file": "sfx/fz_die_hook3.mp3",
+   "gain": 0.85,
+   "text": "[pained] Ow! My hard hat!"
+  },
+  {
+   "id": "fz_die_inspector1",
+   "file": "sfx/fz_die_inspector1.mp3",
+   "gain": 0.85,
+   "text": "[sighs] Aw, nuts. Not the clipboard."
+  },
+  {
+   "id": "fz_die_inspector2",
+   "file": "sfx/fz_die_inspector2.mp3",
+   "gain": 0.85,
+   "text": "Oh, come on! I was going to sign it!"
+  },
+  {
+   "id": "fz_die_inspector3",
+   "file": "sfx/fz_die_inspector3.mp3",
+   "gain": 0.85,
+   "text": "[sighs] Fine. Write me up."
+  },
+  {
+   "id": "fz_die_vent1",
+   "file": "sfx/fz_die_vent1.mp3",
+   "gain": 0.85,
+   "text": "[gasps] [coughing] Powder!"
+  },
+  {
+   "id": "fz_die_vent2",
+   "file": "sfx/fz_die_vent2.mp3",
+   "gain": 0.85,
+   "text": "[coughing] Ugh. The vent. I knew it."
+  },
+  {
+   "id": "fz_die_vent3",
+   "file": "sfx/fz_die_vent3.mp3",
+   "gain": 0.85,
+   "text": "[wheezes] Cough... my lungs..."
+  },
+  {
+   "id": "fz_die_fall1",
+   "file": "sfx/fz_die_fall1.mp3",
+   "gain": 0.85,
+   "text": "[screaming] Aaaaaaah!"
+  },
+  {
+   "id": "fz_die_fall2",
+   "file": "sfx/fz_die_fall2.mp3",
+   "gain": 0.85,
+   "text": "[screaming] Whoaaaaa!"
+  },
+  {
+   "id": "fz_die_fall3",
+   "file": "sfx/fz_die_fall3.mp3",
+   "gain": 0.85,
+   "text": "[screaming] Not agaaaain!"
+  },
+  {
+   "id": "fz_die_blast1",
+   "file": "sfx/fz_die_blast1.mp3",
+   "gain": 0.85,
+   "text": "[screams] Whoaaaaa!"
+  },
+  {
+   "id": "fz_die_blast2",
+   "file": "sfx/fz_die_blast2.mp3",
+   "gain": 0.85,
+   "text": "[panicked] Oh no, oh no, oh no!"
+  },
+  {
+   "id": "fz_die_blast3",
+   "file": "sfx/fz_die_blast3.mp3",
+   "gain": 0.85,
+   "text": "[panicked] That one was lit!"
+  }
+ ]
+}
