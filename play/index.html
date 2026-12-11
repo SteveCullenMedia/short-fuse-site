@@ -131,6 +131,11 @@ html,body{touch-action:manipulation;-webkit-touch-callout:none;overscroll-behavi
 .dd-tapgo{margin:10px 0 0;font:700 15px/1 var(--dd-font-d);text-transform:uppercase;letter-spacing:.1em;color:var(--dd-accent-ink);background:var(--dd-accent);padding:7px 10px;display:inline-block;animation:dd-tapb 1s steps(2) infinite}@keyframes dd-tapb{50%{opacity:.55}}
 .dd-mini{width:auto;min-width:min(260px,100%);max-width:min(380px,100%)}
 #dd-ov.dd-top{align-items:flex-start}
+/* Version 27.4: let Fizz's cheer show. On a floor clear the scrim is lifted and the card fades in after a moment (not with reduced motion) */
+#dd-root[data-screen="clear"] #dd-ov,#dd-root[data-skin="modern"][data-screen="clear"] #dd-ov:not([data-x]){background:transparent}
+#dd-root[data-screen="clear"] #dd-ov .dd-endclear.dd-card{animation:dd-cheerin .35s ease-out .9s both}
+@keyframes dd-cheerin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#dd-root[data-screen="clear"] #dd-ov .dd-endclear.dd-card{animation:none}}
 #dd-ov.dd-top .dd-mini{margin:calc(var(--dd-vtop,0px) + var(--dd-vh,0px)/2) auto 0;transform:translateY(-50%)}
 /* Version 24: on a short landscape screen the intro and level-clear cards are placed, not pushed down by a margin, so they no longer make the overlay scroll */
 @media (min-aspect-ratio:4/3) and (max-height:620px){
@@ -1989,6 +1994,19 @@ G.setOn=function(id,on){
  ids.r.forEach(function(v,i){if(v===id)s.ropes[i].on=on;});
 };
 
+// Version 27.4: the floor-clear cheer. A pool of 5 short poses (0 hop, 1 fist pump, 2 spin, 3 star jump, 4 helmet tip), never the same one twice
+// in a row, plus a one-off on a few story floors (5 backflip on floor 5, 6 bow on floor 10, 7 bow-and-pump on floor 15). Uses its own tiny counter,
+// never the game's random numbers, so recorded demos and generated floors don't change. Drawing only: nothing here touches movement or timing.
+var CHEER_POOL=5,CHEER_ONEOFF={4:5,9:6,14:7};
+G.pickCheer=function(){
+ var s=this.state,o=!s.endless&&CHEER_ONEOFF[s.levelIndex];
+ this.cheerN=((this.cheerN|0)*1103515245+12345+(s.levelIndex|0)*7919)>>>0;
+ if(o!=null&&o!==undefined&&o!==false){this.lastCheer=o;return o;}
+ var c=(this.cheerN>>>8)%CHEER_POOL;
+ if(c===this.lastCheer)c=(c+1+((this.cheerN>>>16)%(CHEER_POOL-1)))%CHEER_POOL;
+ this.lastCheer=c;return c;
+};
+
 G.enterClear=function(){
  var s=this.state,p=this.p;
  if(s.mode==='clear')return;
@@ -1996,7 +2014,7 @@ G.enterClear=function(){
  this.endTurbo();this.chainQ=[];
  this.addScore(bonus);
  s.mode='clear';s.modeT=0;
- p.vx=0;p.vy=0;p.st='win';p.stT=0;
+ p.vx=0;p.vy=0;p.st='win';p.stT=0;p.cheer=this.pickCheer();
  this.emit('levelClear',{bonus:bonus,stars:this.rateFloor()});
 };
 
@@ -4735,7 +4753,15 @@ function pose(p,s,t,P){
   if(fl){P.sx=1.45;P.sy=.5;P.eyes=3;P.mouth=1;P.legs=[[.9,.1],[-.9,.1]];P.arms=[[1.5,.2],[-1.5,.2]];P.hip=-4.4;}
   else{P.rot=p.stT*13*(p.facing<0?-1:1);P.legs=[[Math.sin(t*25)*.8,.6],[-Math.sin(t*25)*.8,.6]];P.arms=[[Math.PI-.5+Math.sin(t*28)*.5,.3],[Math.PI-1.7-Math.sin(t*28)*.4,.3]];P.eyes=3;P.mouth=1;P.hip=-4.4;}
  }else if(st==='win'){
-  var hp=Math.abs(Math.sin(p.stT*9));P.dy=-hp*3;P.legs=[[.15,.2],[-.15,.2]];P.arms=[[Math.PI-.55+Math.sin(p.stT*18)*.3,.3],[Math.PI+.75+Math.sin(p.stT*18+1)*.3,.3]];P.eyes=2;P.mouth=2;P.hip=-4.4;P.sy=1+hp*.06;P.sx=1/P.sy;
+  var ch=cheerRM?0:(p.cheer|0),T=cheerRM?.42:p.stT,PI=Math.PI,cl01=function(v){return v<0?0:v>1?1:v;},hp,up;
+  if(ch===1){up=Math.max(0,Math.sin(T*14));hp=Math.abs(Math.sin(T*7))*.5;P.dy=-hp*3;P.legs=[[.12,.15],[-.12,.15]];P.arms=[[PI-.25-up*.55,.2],[.35,.3]];P.eyes=2;P.mouth=2;P.hip=-4.4;P.lean=-.05;}
+  else if(ch===2){var cs=Math.cos(T*11);hp=Math.abs(Math.sin(T*5.5));P.dy=-hp*3;P.legs=[[.15,.2],[-.15,.2]];P.arms=[[PI-.7,.2],[PI+.7,.2]];P.eyes=2;P.mouth=2;P.hip=-4.4;P.sx=Math.abs(cs)<.14?(cs<0?-.14:.14):cs;}
+  else if(ch===3){up=Math.abs(Math.sin(T*8));P.dy=-up*3.6;P.legs=[[.2+up*.4,.1],[-.2-up*.4,.1]];P.arms=[[PI-.3-up*.7,.15],[PI+.3+up*.7,.15]];P.eyes=2;P.mouth=2;P.hip=-4.4;}
+  else if(ch===4){var nd=Math.sin(T*9);P.dy=Math.abs(nd)*-.5;P.legs=[[.1,.1],[-.1,.1]];P.arms=[[PI-1.0,1.7],[.3,.3]];P.eyes=0;P.mouth=2;P.hip=-4.4;P.lean=.06*nd;}
+  else if(ch===5){var u5=cl01(T/1);P.dy=-Math.sin(u5*PI)*13;P.rot=-u5*2*PI*(p.facing<0?-1:1);P.legs=[[.5,.9],[-.2,.9]];P.arms=[[1.2,.2],[1.2,.2]];P.eyes=2;P.mouth=1;P.hip=-4.4;}
+  else if(ch===6){var u6=cl01((T-.15)/.75),bw=Math.sin(u6*PI);P.lean=.55*bw;P.dy=0;P.legs=[[.1,.1],[-.1,.1]];P.arms=[[.5+bw*.5,.3],[.9+bw*.5,.3]];P.eyes=bw>.4?0:2;P.mouth=2;P.hip=-4.4;if(T>1){up=Math.abs(Math.sin((T-1)*10));P.dy=-up*2;P.arms=[[PI-.4,.2],[PI+.4,.2]];}}
+  else if(ch===7){var u7=cl01((T-.1)/.7),bw7=Math.sin(u7*PI);P.lean=.4*bw7;P.legs=[[.12,.15],[-.12,.15]];P.eyes=2;P.mouth=2;P.hip=-4.4;P.arms=[[.6,.3],[.8,.3]];if(T>.9){up=Math.max(0,Math.sin((T-.9)*14));hp=Math.abs(Math.sin((T-.9)*7));P.dy=-hp*3.4;P.arms=[[PI-.25-up*.55,.2],[PI+.3+up*.55,.2]];}}
+  else{hp=Math.abs(Math.sin(T*9));P.dy=-hp*3;P.legs=[[.15,.2],[-.15,.2]];P.arms=[[Math.PI-.55+Math.sin(T*18)*.3,.3],[Math.PI+.75+Math.sin(T*18+1)*.3,.3]];P.eyes=2;P.mouth=2;P.hip=-4.4;P.sy=1+hp*.06;P.sx=1/P.sy;}
  }
  // hit the deck: first frame of the dive (lunging forward, arms out) and the crouch on the way back up
  if(P.dvk&&(st==='stand'||st==='run')){
@@ -4815,6 +4841,7 @@ function drawDive(c,p,f,e,t,up,pk){
 var MANT=21; // his hands reach the platform about 21 px above his feet
 var MANT_L=14; // on a ladder (seen from behind) his hands are on the rails about 14 px up
 var PO={};
+var cheerRM=false;
 function drawFizz(c,s,view){
  var p=s.player,t=view.time,f=p.facing<0?-1:1,P=PO;
  // hit the deck, timed from the press: lunge (skeleton), belly slide, land with a puff, hold with hands over the helmet;
@@ -4823,7 +4850,7 @@ function drawFizz(c,s,view){
  if(dg&&!dvWas){dvOn=t;dvDust=false;}if(!dg&&dvWas)dvOff=t;if(t<dvOn)dvOn=t;dvWas=dg;P.dvk=0;P.dk=dg?1:0;
  if(dg){var de=t-dvOn;if(rmv||de>=DV_L){drawDive(c,p,f,rmv?1:de,t,0,Math.min(3,p.planks|0));return;}P.dvk=1;}
  else if((p.st==='stand'||p.st==='run')&&dvOff>=0&&!rmv&&t-dvOff<DV_U){var du=t-dvOff;if(du<DV_U*.5){drawDive(c,p,f,1,t,du/(DV_U*.5),Math.min(3,p.planks|0));return;}P.dvk=2;}
- pose(p,s,t,P);
+ cheerRM=!!view.reducedMotion;pose(p,s,t,P);
  P.rope=p.st==='rope'?P.rope:0;P.back=p.st==='climb'?P.back:false;
  var wnd=!!s.winded&&(p.st==='run'||p.st==='stand')&&!P.dk,trb=!!p.turbo&&p.st!=='dying',pk=Math.min(3,p.planks|0);
  if(wnd){P.lean=.24;P.sy*=.94-.03*Math.abs(Math.sin(t*9));P.mouth=1;P.eyes=1;P.arms=[[.15,.35],[.05,.3]];if(p.st==='run'){var ph2=p.anim*Math.PI/10;P.legs=[[Math.sin(ph2)*.4,Math.max(0,Math.cos(ph2))*.3],[Math.sin(ph2+Math.PI)*.4,Math.max(0,-Math.cos(ph2))*.3]];}}
@@ -5711,8 +5738,9 @@ function drawClimb(p,winded,time){
 }
 
 var lastPose='',dv85On=-1,dv85Off=-1,dv85Was=false,dv85Puff=false;
+var cheerSx=1,cheerRot=0;
 function drawPlayer(p,time,winded,reduced){
- lastPose=p.st;
+ lastPose=p.st;cheerSx=1;cheerRot=0;
  if(p.st==='climb'){drawClimb(p,winded,time);return;}
  // hit the deck, timed from the press: lunge, belly slide, land with a puff, hold; on release a push-up and a crouch
  var dg=!!p.duck&&(p.st==='stand'||p.st==='run'),dvk=0;
@@ -5742,6 +5770,16 @@ function drawPlayer(p,time,winded,reduced){
   }
  }else if(st==='win'){f=Math.floor(time*4)%2;oy=f?-1.5:0;face=1;
   legs=[[-2,0],[2,0]];arms=f?[[-3.5,-12],[3.5,-12]]:[[-4,-10.5],[4,-10.5]];
+  // Version 27.4 cheers (reduced motion: one still pose, the plain hop frame held)
+  var ch85=reduced?0:(p.cheer|0),T5=stT,g5=Math.floor(T5*8)%2;
+  if(reduced){oy=-1.5;}
+  else if(ch85===1){var pu=Math.floor(T5*10)%2;oy=g5?-1:0;arms=[[-3,-4.8],[3.5,pu?-13:-10]];}
+  else if(ch85===2){oy=g5?-1.5:0;arms=[[-3.5,-11],[3.5,-11]];cheerSx=[1,.35,-1,.35][Math.floor(T5*10)%4];}
+  else if(ch85===3){oy=g5?-2.5:0;legs=g5?[[-3.5,0],[3.5,0]]:[[-1.5,0],[1.5,0]];arms=g5?[[-4.5,-11],[4.5,-11]]:[[-3,-6],[3,-6]];}
+  else if(ch85===4){oy=Math.floor(T5*6)%2?-.7:0;arms=[[-3,-4.8],[1.8,-11.6]];}
+  else if(ch85===5){var q5=Math.min(1,T5/1);oy=-Math.sin(q5*Math.PI)*11;legs=[[-2,-1],[2,-1]];arms=[[-3,-6],[3,-6]];cheerRot=T5<1?Math.floor(q5*8)*Math.PI/4*-1:0;}
+  else if(ch85===6){var b6=T5>.15&&T5<.9;oy=0;arms=b6?[[-2,-3],[3,-3]]:[[-3.5,-12],[3.5,-12]];cheerRot=b6?.55:0;oy=T5>1?(g5?-1.5:0):0;}
+  else if(ch85===7){var b7=T5>.1&&T5<.8;arms=b7?[[-2,-3],[3,-3]]:(g5?[[-3.5,-12],[3.5,-12]]:[[-4,-10.5],[4,-10.5]]);cheerRot=b7?.4:0;oy=!b7&&g5?-1.5:0;}
  }else if(dying){f=Math.floor(stT*8)%2;legs=f?[[-3.5,-1],[3.5,-2]]:[[-3,-2],[3.5,-1]];arms=f?[[-4,-11],[4,-10]]:[[-4,-10],[4,-11]];}
  var moving=st==='run'||st==='stand';
  if(winded&&moving&&!dvk){
@@ -5753,6 +5791,8 @@ function drawPlayer(p,time,winded,reduced){
  if(p.turbo&&st==='run'){var tf=Math.floor(time*8)%2;R(1,-9-tf*2,-11,6,1);R(3,-10+tf*2,-7.5,7,1);R(1,-8-tf*2,-4,5,1);R(3,-7+tf*2,-1.6,4,1);k.translate(0,-3.8);k.rotate(0.22);k.translate(0,3.8);}
  if(winded&&moving){k.translate(0,-3.8);k.rotate(0.3);k.translate(0,3.8);}
  if(dying){k.translate(0,-7);k.rotate((Math.floor(stT*10)%4)*Math.PI/2);k.translate(0,7);}
+ if(st==='win'&&cheerSx!==1)k.scale(cheerSx,1);
+ if(st==='win'&&cheerRot){k.translate(0,-7);k.rotate(cheerRot);k.translate(0,7);}
  if(st==='win'){star(Math.floor(time*8)%2?1:7,-6,-17,2.2,false);star(Math.floor(time*8)%2?7:1,6,-15,1.8,false);}
  k.translate(ox,oy);
  var hy=-3.8;
