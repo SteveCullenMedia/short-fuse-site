@@ -1,5 +1,5 @@
 {
- "note": "Version 27.1 win-celebration music, recorded with ElevenLabs Music (model music_v1) on Dec 10 2026, one take each. Tool: tools/music_generate.js. Plays in the game via SF.Audio (celebMusic); the synthesized cue is the fallback, and the 1985 look uses its chip-tune version.",
+ "note": "Version 27.1 win-celebration music, recorded with ElevenLabs Music (model music_v1) on Dec 10 2026, one take each. Tool: tools/music_generate.js. Plays in the game via DD.Audio (celebMusic); the synthesized cue is the fallback, and the 1985 look uses its chip-tune version.",
  "tempo": 120,
  "music": [
   {

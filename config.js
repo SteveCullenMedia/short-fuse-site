@@ -1,6 +1,6 @@
 /* Written by tools/build_demo.py from web/demo.config.json: change the settings there, not here. An empty value keeps that piece off. */
 window.SITE = {
- "GAME_SLUG": "short-fuse",
+ "GAME_SLUG": "dans-depot",
  "SITE_HOST": "dans-depot.thecullenstudios.com",
  "APPSTORE_URL": "",
  "PRICE_TEXT": "$4.99",

@@ -6,7 +6,7 @@
    The message format is analytics/CONTRACT.md in the vibe-coding hub.
 
    Settings object (the one block; an empty value keeps that piece off):
-     GAME_SLUG               'jupiter-approach'   short name of the game; also the Kit tag's name
+     GAME_SLUG               'jupiter-approach'   short name of the game; also the Kit tag's name (Dan's Depot: 'dans-depot', Kit tag 26991904 is named that)
      ANALYTICS_ENABLED       true/false           the one analytics switch
      ANALYTICS_HOSTS         'example.com'        comma list of hosts that may count (the live site); elsewhere nothing loads. Empty: any host
      CF_WEB_ANALYTICS_TOKEN  ''                   Cloudflare Web Analytics token

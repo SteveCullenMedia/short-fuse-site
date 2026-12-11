@@ -1,5 +1,5 @@
 {
- "note": "Recorded with ElevenLabs on Dec 7 2026 (sound effects + speech, voice Liam TX3LPaxmHKxFdv7VOQHJ, model eleven_v3). Tool: tools/sfx_generate.js. Plays in the game via SF.Audio.loadSfx().",
+ "note": "Recorded with ElevenLabs on Dec 7 2026 (sound effects + speech, voice Liam TX3LPaxmHKxFdv7VOQHJ, model eleven_v3). Tool: tools/sfx_generate.js. Plays in the game via DD.Audio.loadSfx().",
  "sfx": [
   {
    "id": "amb_clank1",
