@@ -925,7 +925,7 @@ var C=DD.C={W:320,H:192,CELL:8,
  LADDER_REACH:5,ROPE_REACH:4,LADDER_GRAB:6,ROPE_GRAB:5,STEP_OFF:3,FLOOR:184,VOID:200,WALL:4,STEP_DIST:10,CLIMB_DIST:8,LOCK:0.25,
  HIDDEN_NEAR:20,HIDDEN_FAR:40,PW:6,PH:12,
  BLAST:24,DEFAULT_FUSE:120,FUSE_LOW:8,BLAST_PENALTY:200,CHAIN_GAP:0.18,CHAIN_END:0.9,COLLAPSE:3.6,COLLAPSE_RIPPLE:0.7,COLLAPSE_BREAK:0.85,COLLAPSE_SPREAD:1.35,COLLAPSE_FINAL:2.7,
- TOP_REACH:6,GRAB_HOLD:0.1,EDGE_PAUSE:0.1,EDGE_STEP:10,HEAT:1.15,CRATER_W:16,CRATER_REACH:14,CRATER_SLOPE:0.25,CRATER_MIN:8,CRATER_CLEAR:10,CRATER_SHIFT:16,CRATER_WIND:12,CRATER_GAP:16,CRATE_DELAY:0.6,CRATE_FALL:60,CRATE_SIDE:14,CRATE_W:8,CRATE_H:8,PLANK_REACH:3,
+ TOP_REACH:6,TOPOUT_L:14,TOPOUT_R:21,GRAB_HOLD:0.1,EDGE_PAUSE:0.1,EDGE_STEP:10,HEAT:1.15,CRATER_W:16,CRATER_REACH:14,CRATER_SLOPE:0.25,CRATER_MIN:8,CRATER_CLEAR:10,CRATER_SHIFT:16,CRATER_WIND:12,CRATER_GAP:16,CRATE_DELAY:0.6,CRATE_FALL:60,CRATE_SIDE:14,CRATE_W:8,CRATE_H:8,PLANK_REACH:3,
  MEGA_GAP:0.25,MEGA_POINTS:500,
  TURBO_MUL:1.6,TURBO_DRAIN:3,TURBO_RECHARGE:6,TURBO_REST:0.8,WINDED_T:2,WINDED_MUL:0.6,WINDED_UNLOCK:0.5,
  // hazards (Version 23): loose fuses, forklift, powder sacks, crane hook, safety inspector, powder vent
@@ -1458,12 +1458,12 @@ G.locked=function(o){return this.P.lock&&this.P.lock.o===o;};
 
 G.grabLadder=function(l){
  var p=this.p,P=this.P;
- P.lad=l;P.sup=null;P.rope=null;p.x=l.x;p.vx=0;p.vy=0;P.climbAcc=0;P.noDuck=true;p.lEnd=p.y-l.y1;
+ P.lad=l;P.sup=null;P.rope=null;p.x=l.x;p.vx=0;p.vy=0;P.climbAcc=0;P.noDuck=true;P.topOut=false;p.lEnd=p.y-l.y1;
  this.setSt('climb');
 };
 G.grabRope=function(r){
  var p=this.p,P=this.P;
- P.rope=r;P.sup=null;P.lad=null;p.x=r.x;p.vx=0;p.vy=0;P.noDuck=true;
+ P.rope=r;P.sup=null;P.lad=null;p.x=r.x;p.vx=0;p.vy=0;P.noDuck=true;P.topOut=false;
  p.rUp=r.dir==='up';p.rEnd=p.rUp?p.y-r.y1:r.y2-p.y;
  this.setSt('rope');
 };
@@ -1565,6 +1565,8 @@ G.climb=function(inp,dt,jumpEdge){
  p.anim+=moved;P.climbAcc+=moved;
  // for drawing only: how far below the top of the ladder his feet are (the climb onto the platform)
  p.lEnd=p.y-l.y1;
+ // Version 27.3: the pull-up onto the platform starts here (the same moment his hands reach it), so the effort grunt plays now, not on arrival
+ if(d<0&&p.lEnd<=C.TOPOUT_L){if(!P.topOut){P.topOut=true;this.emit('topOut',{x:p.x,y:p.y});}}else if(p.lEnd>C.TOPOUT_L)P.topOut=false;
  if(P.climbAcc>=C.CLIMB_DIST){P.climbAcc-=C.CLIMB_DIST;this.emit('climb',{x:p.x,y:p.y});}
  if((d<0&&p.y<=l.y1)||(d>0&&p.y>=l.y2)){
   this.exitLadder(l);
@@ -1579,6 +1581,7 @@ G.rope=function(inp,dt,jumpEdge){
  p.y=clamp(p.y+mv,r.y1,r.y2);p.x=r.x;p.vx=0;p.vy=(up?-1:1)*C.ROPE*this.mul;p.anim+=Math.abs(mv);
  // for drawing only: how far he is from the end of the rope (the climb onto the platform at the top)
  p.rUp=up;p.rEnd=up?p.y-r.y1:r.y2-p.y;
+ if(up&&p.rEnd<=C.TOPOUT_R&&!P.topOut){P.topOut=true;this.emit('topOut',{x:p.x,y:p.y});}
  if((up&&p.y<=r.y1)||(!up&&p.y>=r.y2)){
   g=this.findGround(r.x,p.y,null,C.STEP_OFF,C.STEP_OFF);
   if(g){this.standOn(g);this.emit(up?'ropeTop':'ropeLand',{x:p.x,y:p.y});}
@@ -6630,7 +6633,9 @@ DD.renderers['1985']={name:'1985',
 
   function wrap(name, extra){ var old = FX[name]; FX[name] = function(t, ev){ if (old) old(t, ev); extra(t, ev); }; }
   wrap('jump', function(t){ FZ.hup(t + 0.005); });
-  wrap('ropeTop', function(t){ FZ.effort(t + 0.01); });
+  // Version 27.3: the grunt belongs to the start of the pull-up ('topOut'), not to arriving on the platform (ropeTop / ladderTop)
+  FX.topOut = function(){};
+  wrap('topOut', function(t){ FZ.effort(t + 0.01); });
   wrap('bomb', function(t){ FZ.got(t + 0.02); });
   wrap('closeShave', function(t){ FZ.whew(t + 0.3); });
   wrap('winded', function(t){ FZ.gasp(t); });
